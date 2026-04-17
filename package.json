@@ -1,0 +1,44 @@
+{
+  "name": "productivity-suite",
+  "version": "1.0.0",
+  "description": "A multi-feature Chrome extension to enhance productivity with tab management, website blocking, note-taking, and more.",
+  "main": "background.js",
+  "scripts": {
+    "dev": "webpack --watch --mode development",
+    "build": "webpack --mode production",
+    "build:dev": "webpack --mode development",
+    "watch": "webpack --watch",
+    "lint": "eslint .",
+    "test": "echo \"No tests specified yet\""
+  },
+  "keywords": [
+    "chrome-extension",
+    "productivity",
+    "tab-management",
+    "website-blocker",
+    "notes",
+    "manifest-v3"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@babel/core": "^7.22.0",
+    "@babel/preset-env": "^7.22.0",
+    "babel-loader": "^9.1.2",
+    "copy-webpack-plugin": "^11.0.0",
+    "css-loader": "^6.8.1",
+    "style-loader": "^3.3.3",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/productivity-suite"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/productivity-suite/issues"
+  },
+  "homepage": "https://github.com/yourusername/productivity-suite#readme"
+}
+

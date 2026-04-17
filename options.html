@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productivity Suite - Settings</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background: #eef2f7;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .options-container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .options-header {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px 16px 0 0;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .options-header h1 {
+      font-size: 22px;
+      margin: 0;
+      color: #0f172a;
+    }
+
+    .options-content {
+      background: white;
+      padding: 24px 20px;
+      border: 1px solid #e2e8f0;
+      border-top: none;
+      border-radius: 0 0 16px 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .settings-section {
+      margin-bottom: 24px;
+    }
+
+    .settings-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 24px 0;
+    }
+
+    .settings-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .settings-description {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 500;
+      color: #0f172a;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .blocked-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.2s;
+    }
+
+    .blocked-item:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .blocked-site-name {
+      font-weight: 500;
+      color: #0f172a;
+    }
+
+    .blocked-item-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .btn-remove {
+      background: #ef4444;
+      color: white;
+      padding: 4px 8px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11px;
+      transition: 0.2s;
+    }
+
+    .btn-remove:hover {
+      background: #dc2626;
+    }
+
+    .empty-blocklist {
+      text-align: center;
+      padding: 18px;
+      background: #f8fafc;
+      border-radius: 8px;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    .export-section {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .export-title {
+      font-weight: 600;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .export-description {
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 10px;
+    }
+
+    .export-section button {
+      background: #2563eb;
+      color: white;
+      width: 100%;
+    }
+
+    .export-section button:hover {
+      background: #1e40af;
+    }
+
+    .success-message {
+      background: #d1fae5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+        padding: 10px 14px;
+      border-radius: 8px;
+        margin-bottom: 14px;
+        font-size: 12px;
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+      }
+
+      .options-header h1 {
+        font-size: 18px;
+      }
+
+      .options-header,
+      .options-content {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="options-container">
+    <div class="options-header">
+      <h1>⚙️ Productivity Suite Settings</h1>
+    </div>
+
+    <div class="options-content">
+      <div class="success-message" id="success-msg">✅ Changes saved successfully!</div>
+
+      <!-- Website Blocker Section -->
+      <div class="settings-section">
+        <div class="settings-title">🚫 Website Blocker</div>
+        <div class="settings-description">Add websites to the blocklist to prevent access</div>
+
+        <div class="form-group">
+          <label class="form-label">Add New Hostname</label>
+          <div class="input-group">
+            <input data-testid="block-hostname-input" type="text" placeholder="e.g., facebook.com, reddit.com">
+            <button class="btn-primary btn-small" data-testid="add-block-btn">Add</button>
+          </div>
+        </div>
+
+        <div class="form-label" style="margin-top: 16px;">Blocked Sites</div>
+        <div data-testid="blocked-sites-list"></div>
+        <div class="empty-blocklist" id="empty-blocklist" style="display: none;">
+          No sites blocked yet
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Data Export Section -->
+      <div class="settings-section">
+        <div class="export-section">
+          <div class="export-title">💾 Export Your Data</div>
+          <div class="export-description">Download all your data as a JSON file for backup or migration</div>
+          <button class="btn-primary" data-testid="export-data-btn">📥 Export Data as JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

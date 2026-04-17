@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="newtab-body">
+  <div class="newtab-container">
+    <div class="newtab-shell">
+      <div class="newtab-header">
+        <div class="newtab-brand">Productivity Suite</div>
+        <div class="newtab-clock" id="clock">00:00</div>
+        <div class="newtab-date" id="date"></div>
+        <div class="newtab-greeting" id="greeting"></div>
+      </div>
+
+      <div class="newtab-summary">
+        <div class="summary-card">
+          <span class="summary-label">Notes</span>
+          <span class="summary-value" id="notes-count">0</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Sessions</span>
+          <span class="summary-value" id="sessions-count">0</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Focus</span>
+          <span class="summary-value">Ready</span>
+        </div>
+      </div>
+
+      <div class="widgets-grid">
+        <!-- Notes Widget -->
+        <div class="widget">
+          <div class="widget-header">📝 Your Notes</div>
+          <div class="widget-content">
+            <div class="notes-widget-content" data-testid="widget-notes">
+              <div class="empty-state">
+                <div class="empty-state-icon">📭</div>
+                No notes yet. Create one from the popup!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sessions Widget -->
+        <div class="widget">
+          <div class="widget-header">🔖 Tab Sessions</div>
+          <div class="widget-content" data-testid="widget-sessions">
+            <div class="empty-state">
+              <div class="empty-state-icon">📂</div>
+              No sessions saved yet. Save one from the popup!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="newtab-footer">
+        <div class="newtab-footer-text">Productivity Suite</div>
+        <div class="newtab-footer-subtext">Simple workspace, clean layout, no distractions.</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="refresh-btn" title="Refresh" onclick="location.reload()">🔄</button>
+
+  <script src="newtab.js"></script>
+</body>
+</html>
